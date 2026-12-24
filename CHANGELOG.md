@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.2](https://github.com/adrianmross/appkit/compare/v0.7.1...v0.7.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **appkit:** Keep each tour card on the screen when its target is taller than the window, and make the picked option in a settings choice stand out ([#43](https://github.com/adrianmross/appkit/issues/43)) ([94a83b9](https://github.com/adrianmross/appkit/commit/94a83b988660e47295fa29864b48a5ea8dd4a56d))
+
 ## [0.7.1](https://github.com/adrianmross/appkit/compare/v0.7.0...v0.7.1) (2026-12-24)
 
 
