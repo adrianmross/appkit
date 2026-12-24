@@ -104,7 +104,11 @@ export function SettingsChoice<T extends string>({ pref, options }: { pref: Pref
       }}
     >
       {options.map(([v, label]) => (
-        <ToggleGroupItem key={v} value={v}>
+        <ToggleGroupItem
+          key={v}
+          value={v}
+          className="data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary/90 data-[state=on]:hover:text-primary-foreground"
+        >
           {label}
         </ToggleGroupItem>
       ))}
