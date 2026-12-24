@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/adrianmross/appkit/compare/v0.7.0...v0.7.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **appkit:** Stop the dashboard's Sentry from sending a session ping on every page load, so it reports errors only ([#40](https://github.com/adrianmross/appkit/issues/40)) ([1260372](https://github.com/adrianmross/appkit/commit/1260372168b5c873d8a2f786bbfe1a9d16393cd2))
+
 ## [0.7.0](https://github.com/adrianmross/appkit/compare/v0.6.1...v0.7.0) (2026-11-25)
 
 
