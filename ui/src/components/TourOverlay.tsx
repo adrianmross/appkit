@@ -26,6 +26,9 @@ const PAD = 6
 const FADE = 220
 // A target that never shows up (a missing card) gets a centered note instead.
 const GIVE_UP = 3000
+// Room to leave for a step's card, and its distance from the screen's edges.
+const CARD = 260
+const EDGE = 16
 
 export function TourOverlay({ steps: source, welcome }: TourConfig) {
   const router = useRouter()
@@ -149,11 +152,14 @@ export function TourOverlay({ steps: source, welcome }: TourConfig) {
   if (!started) return <Welcome {...welcome} onStart={() => setStarted(true)} onSkip={() => setPref("tour", "off")} />
   if (!step || !steps || !ready) return null
   const last = i === steps.length - 1
-  // Beside the target, below it when there is room and above otherwise; centered when it isn't on the page.
+  // Below the target when there is room, else above it, else over its foot at the bottom of the screen
+  // (a target taller than the screen); centered when it isn't on the page.
   const place: React.CSSProperties = box
     ? {
-        left: Math.min(Math.max(16, box.left - PAD), Math.max(16, window.innerWidth - 336)),
-        ...(box.bottom + 220 < window.innerHeight ? { top: box.bottom + PAD + 12 } : { bottom: Math.max(16, window.innerHeight - box.top + PAD + 12) }),
+        left: Math.min(Math.max(EDGE, box.left - PAD), Math.max(EDGE, window.innerWidth - 336)),
+        ...(box.bottom + CARD < window.innerHeight
+          ? { top: Math.max(EDGE, box.bottom + PAD + 12) }
+          : { bottom: box.top > CARD ? Math.max(EDGE, window.innerHeight - box.top + PAD + 12) : EDGE }),
       }
     : { left: "50%", top: "40%", transform: "translateX(-50%)" }
   return (
