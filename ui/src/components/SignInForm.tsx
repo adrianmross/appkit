@@ -635,7 +635,9 @@ export function SignInForm({
           <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance">{brand().signIn.title}</h1>
           {brand().signIn.subtitle && <p className="max-w-sm text-balance text-muted-foreground">{brand().signIn.subtitle}</p>}
         </div>
-        <div className="flex w-full max-w-md flex-col gap-4">
+        <div className="group/signin flex w-full max-w-md flex-col gap-4">
+          {/* Pulled down over the gap, so it meets the card below. */}
+          {brand().signInArt && <div className="-mb-4 flex justify-center">{brand().signInArt}</div>}
           {proxySignedOut && <ContinueAsOwner />}
           {primary}
           {allowTokenLogin &&
