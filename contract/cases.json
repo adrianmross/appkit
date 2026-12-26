@@ -1,0 +1,102 @@
+{
+  "keys": [
+    {
+      "marker": "pst_",
+      "secret": "pst_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "prefix": "pst_01234567",
+      "hash": "8af2b325ce97c18e8b3fb23a1a4567c3f325d0fb3f5012f910b24ffce4fa3dc7"
+    },
+    {
+      "marker": "",
+      "secret": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "prefix": "ffffffff",
+      "hash": "df0790f236013511e91fa4532fb7761f62320a51a3868dabf4a13fe5f53e3263"
+    }
+  ],
+  "request_hashes": [
+    {
+      "method": "POST",
+      "path": "/v1/things",
+      "query": "",
+      "body": "{\"name\":\"a\"}",
+      "hash": "aede26e61dcca52fe61c9c242f1221e070a57bdc45681351e93ff69df14cb24f"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/things",
+      "query": "dry_run=0",
+      "body": "{\"name\":\"a\"}",
+      "hash": "292796ba5876af429afae60ddf32190e91100278fc7c98a86e536f631fabf79a"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/things/1",
+      "query": "",
+      "body": "",
+      "hash": "32ebb26ad902e2ede980958e720ebfe2f60c0de569fad0ae6d28367ad11d5bbd"
+    },
+    {
+      "method": "POST",
+      "path": "/api/events/abc",
+      "query": "",
+      "body": "{\"name\":\"Zoë 🎾\"}",
+      "hash": "af372e57638973e780a39f3f28bd84462c45e58dfed14d030280f6796336939e"
+    }
+  ],
+  "idempotency": [
+    {
+      "name": "a first request runs",
+      "key": "11111111-aaaa-0000-0000",
+      "body": "one",
+      "status": 201,
+      "runs": 1
+    },
+    {
+      "name": "a repeat gets the first answer",
+      "key": "11111111-aaaa-0000-0000",
+      "body": "one",
+      "status": 201,
+      "replayed": true,
+      "runs": 1
+    },
+    {
+      "name": "the key with another request is refused",
+      "key": "11111111-aaaa-0000-0000",
+      "body": "two",
+      "status": 409,
+      "code": "idempotency_mismatch",
+      "runs": 1
+    },
+    {
+      "name": "a new key runs again",
+      "key": "22222222-bbbb-0000-0000",
+      "body": "one",
+      "status": 201,
+      "runs": 2
+    }
+  ],
+  "errors": [
+    {
+      "name": "mismatch",
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "idempotency_mismatch",
+          "message": "idempotency key was reused with a different request",
+          "hint": "reuse a key only with an identical request, or send a new key"
+        }
+      }
+    },
+    {
+      "name": "internal",
+      "status": 500,
+      "body": {
+        "error": {
+          "code": "internal",
+          "message": "internal error",
+          "hint": "check server logs"
+        }
+      }
+    }
+  ]
+}

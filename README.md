@@ -3,7 +3,10 @@
 The shared platform under [pursuit](https://github.com/adrianmross/pursuit): sign-in and sessions, API tokens, the HTTP and CLI plumbing, the store core, and the dashboard's reusable UI.
 
 - Go module `github.com/adrianmross/appkit`
-- npm package `@adrianmross/appkit-ui` in `ui/`
+- npm package `@adrianmross/appkit-ui` in `ui/`: the dashboard, for Next.js
+- npm package `@adrianmross/appkit` in [`ts/`](ts/README.md): for apps whose server is TypeScript
+
+The Go module and the TypeScript package follow one [contract](contract/README.md), with examples both test suites run.
 
 It builds on three small libraries: [ratchet](https://github.com/adrianmross/ratchet) (migrations), [tokenkeep](https://github.com/adrianmross/tokenkeep) (keyring) and [oauthlite](https://github.com/adrianmross/oauthlite) (OAuth server).
 
