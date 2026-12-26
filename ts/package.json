@@ -1,0 +1,27 @@
+{
+  "name": "@adrianmross/appkit",
+  "version": "0.7.2",
+  "description": "appkit for TypeScript servers: the error shape, private keys, rate limits and safe repeats.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "migrations"
+  ],
+  "exports": {
+    "./core": "./dist/core.js",
+    "./server": "./dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
+  }
+}
